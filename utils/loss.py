@@ -659,7 +659,7 @@ class ComputeLossOTA:
             if this_target.shape[0] == 0:
                 continue
                 
-            txywh = this_target[:, 2:6] * imgs[batch_idx].shape[1]
+            txywh = this_target[:, 2:6] * torch.tensor([imgs[batch_idx].shape[2], imgs[batch_idx].shape[1], imgs[batch_idx].shape[2], imgs[batch_idx].shape[1]], device=this_target.device)
             txyxy = xywh2xyxy(txywh)
 
             pxyxys = []
@@ -681,10 +681,10 @@ class ComputeLossOTA:
                 all_a.append(a)
                 all_gj.append(gj)
                 all_gi.append(gi)
-                all_anch.append(anch[i][idx])
-                from_which_layer.append((torch.ones(size=(len(b),)) * i).to(device))
+                all_anch.append(anch[i])
+                from_which_layer.append(torch.ones(size=(len(b),)) * i)
                 
-                fg_pred = pi[b, a, gj, gi]                
+                fg_pred = pi[b, a, gj, gi]
                 p_obj.append(fg_pred[:, 4:5])
                 p_cls.append(fg_pred[:, 5:])
                 
@@ -982,7 +982,7 @@ class ComputeLossBinOTA:
             if this_target.shape[0] == 0:
                 continue
                 
-            txywh = this_target[:, 2:6] * imgs[batch_idx].shape[1]
+            txywh = this_target[:, 2:6] * torch.tensor([imgs[batch_idx].shape[2], imgs[batch_idx].shape[1], imgs[batch_idx].shape[2], imgs[batch_idx].shape[1]], device=this_target.device)
             txyxy = xywh2xyxy(txywh)
 
             pxyxys = []
@@ -1304,7 +1304,7 @@ class ComputeLossAuxOTA:
             if this_target.shape[0] == 0:
                 continue
                 
-            txywh = this_target[:, 2:6] * imgs[batch_idx].shape[1]
+            txywh = this_target[:, 2:6] * torch.tensor([imgs[batch_idx].shape[2], imgs[batch_idx].shape[1], imgs[batch_idx].shape[2], imgs[batch_idx].shape[1]], device=this_target.device)
             txyxy = xywh2xyxy(txywh)
 
             pxyxys = []
@@ -1457,7 +1457,7 @@ class ComputeLossAuxOTA:
             if this_target.shape[0] == 0:
                 continue
                 
-            txywh = this_target[:, 2:6] * imgs[batch_idx].shape[1]
+            txywh = this_target[:, 2:6] * torch.tensor([imgs[batch_idx].shape[2], imgs[batch_idx].shape[1], imgs[batch_idx].shape[2], imgs[batch_idx].shape[1]], device=this_target.device)
             txyxy = xywh2xyxy(txywh)
 
             pxyxys = []
